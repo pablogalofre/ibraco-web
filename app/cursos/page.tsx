@@ -122,45 +122,56 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
         }} />
         <style>{`
           .courses-page-hero {
-            display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);
-            gap:clamp(48px,8vw,130px);align-items:center;
-            min-height:620px !important;padding:88px 7vw 80px !important;
-            background:#f8f7f2 !important;color:#123f31;
+            min-height: 620px !important;
+            padding: 100px 7vw 76px !important;
+            align-items: center;
           }
-          .courses-page-hero-overlay {display:none;}
-          .courses-page-hero-content {width:100%;min-width:0;max-width:690px;text-align:left !important;}
-          .courses-page-hero-content .eyebrow {display:inline-flex;align-items:center;gap:9px;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;color:#38564a;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;}
-          .courses-page-hero-content .eyebrow .dot {width:6px;height:6px;background:#009c4b;}
-          .courses-page-hero-content h1 {max-width:690px;margin:24px 0 26px;font-size:clamp(40px,4.6vw,68px) !important;line-height:1.12 !important;letter-spacing:-.045em !important;text-transform:none !important;font-weight:500 !important;color:#123f31;text-align:left !important;overflow-wrap:normal;word-break:normal;}
-          .courses-page-hero-content p {max-width:540px;font-size:17px;line-height:1.75;font-weight:400;color:#52645a;text-align:left !important;margin:0 0 30px;}
-          .courses-page-hero-content .hero-actions {justify-content:flex-start;margin-top:0;}
-          .courses-page-hero-content .courses-hero-secondary {background:transparent !important;color:#123f31 !important;border:1px solid #9cab9f !important;border-radius:4px;padding:14px 20px;font-size:13px;font-weight:500;text-transform:none;box-shadow:none;}
-          .courses-page-hero-content .courses-hero-secondary:hover {background:#edf0e8 !important;}
-          .courses-page-hero-content .courses-hero-trust {margin-top:32px;gap:8px 18px;}
-          .courses-page-hero-content .courses-hero-trust span {padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;color:#52645a;font-size:11px;font-weight:400;}
-          .courses-entry-panel {position:relative;z-index:2;width:100%;max-width:380px;justify-self:end;}
-          .courses-entry-title {margin:0 0 20px;font-size:11px !important;line-height:1.5 !important;text-transform:uppercase !important;font-weight:500;color:#52645a;letter-spacing:.14em;}
-          .courses-entry-list {display:grid;gap:0;border-top:1px solid #cdd5ca;}
-          .courses-entry-list a,.courses-entry-soon {display:flex;align-items:center;justify-content:space-between;gap:18px;box-sizing:border-box;min-height:74px;padding:20px 0;border:0;border-bottom:1px solid #cdd5ca;border-radius:0;background:transparent;color:#123f31;font-size:17px;font-weight:500;line-height:1.4;text-decoration:none;text-align:left;box-shadow:none;}
-          .courses-entry-list a>span {color:#367353;font-size:20px;font-weight:400;}
-          .courses-entry-list a:hover {color:#007f3c;background:#eef1e9;}
-          .courses-entry-list a:focus-visible,.courses-entry-mobile summary:focus-visible,.courses-hero-secondary:focus-visible {outline:2px solid #007f3c;outline-offset:5px;}
-          .courses-entry-soon {color:#69746c;flex-wrap:wrap;}
-          .courses-entry-soon small {font-size:10px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;}
+          .courses-page-hero-content {
+            width: 100%;
+            max-width: 950px;
+            text-align: left !important;
+          }
+          .courses-page-hero-content h1 {
+            max-width: 900px;
+            margin: 16px 0 28px;
+            font-size: clamp(44px, 6vw, 88px) !important;
+            line-height: 1.03 !important;
+            letter-spacing: -0.055em !important;
+            text-align: left !important;
+            overflow-wrap: normal;
+            word-break: normal;
+          }
+          .courses-page-hero-content p {
+            max-width: 730px;
+            font-size: clamp(17px, 1.6vw, 21px);
+            line-height: 1.5;
+            text-align: left !important;
+          }
+          .courses-page-hero {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:clamp(32px,5vw,86px);}
+          .courses-page-hero-content {min-width:0;max-width:760px;}
+          .courses-page-hero-content h1 {font-size:clamp(44px,5.2vw,80px) !important;}
+          .courses-entry-panel {position:relative;z-index:2;width:100%;max-width:430px;justify-self:end;}
+          .courses-entry-title {margin:0 0 18px;font-size:18px !important;line-height:1.4 !important;text-transform:none !important;font-weight:800;color:#fff;letter-spacing:.02em;}
+          .courses-entry-list {display:grid;gap:10px;}
+          .courses-entry-list a,.courses-entry-soon {display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;min-height:60px;padding:16px 20px;border:1px solid rgba(255,255,255,.7);border-radius:6px;background:rgba(255,255,255,.94);color:#123f31;font-size:17px;font-weight:600;line-height:1.4;text-decoration:none;text-align:left;box-shadow:none;}
+          .courses-entry-list a>span {font-size:20px;font-weight:400;color:#367353;}
+          .courses-entry-list a:hover {background:#fff;border-color:#123f31;}
+          .courses-entry-list a:focus-visible,.courses-entry-mobile summary:focus-visible {outline:3px solid #ffe400;outline-offset:5px;}
+          .courses-entry-soon {background:rgba(255,255,255,.55);color:#405349;border-color:rgba(255,255,255,.45);flex-wrap:wrap;}
+          .courses-entry-soon small {font-size:11px;font-weight:500;}
           .courses-entry-mobile {display:none;}
           #cursos-disponibles {scroll-margin-top:140px;}
           @media(max-width:900px){
-            .courses-page-hero {grid-template-columns:minmax(0,1fr);gap:38px;min-height:auto !important;padding:64px 6vw !important;}
+            .courses-page-hero {grid-template-columns:minmax(0,1fr);gap:28px;}
             .courses-entry-panel {max-width:100%;justify-self:stretch;}
             .courses-entry-desktop {display:none;}
-            .courses-entry-mobile {display:block;border-top:1px solid #cdd5ca;border-bottom:1px solid #cdd5ca;}
-            .courses-entry-mobile summary {display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:22px 0;color:#123f31;font-size:16px;font-weight:500;}
+            .courses-entry-mobile {display:block;border-radius:6px;background:rgba(255,255,255,.94);padding:6px;}
+            .courses-entry-mobile summary {display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:16px;color:#123f31;font-size:17px;font-weight:600;}
             .courses-entry-mobile summary::-webkit-details-marker {display:none;}
-            .courses-entry-mobile summary::after {content:'＋';font-size:20px;}
+            .courses-entry-mobile summary::after {content:'＋';font-size:24px;}
             .courses-entry-mobile[open] summary::after {content:'−';}
-            .courses-entry-mobile .courses-entry-list {border-top:0;}
-            .courses-entry-mobile .courses-entry-soon {border-bottom:0;}
-            .courses-entry-list a,.courses-entry-soon {font-size:16px;min-height:64px;}
+            .courses-entry-mobile nav {padding:6px;}
+            .courses-entry-list a,.courses-entry-soon {font-size:17px;min-height:60px;}
           }
           .courses-live-grid {
             display: grid !important;
@@ -229,8 +240,8 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
               padding: 70px 6vw 62px !important;
             }
             .courses-page-hero-content h1 {
-              font-size: clamp(36px, 8.5vw, 50px) !important;
-              line-height: 1.12 !important;
+              font-size: clamp(38px, 9.5vw, 58px) !important;
+              line-height: 1.04 !important;
             }
             .courses-live-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 18px; }
             .ibraco-course-card-body { padding: 20px; }
