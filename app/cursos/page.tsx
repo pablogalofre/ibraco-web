@@ -150,12 +150,16 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
           .courses-page-hero {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:clamp(32px,5vw,86px);}
           .courses-page-hero-content {min-width:0;max-width:760px;}
           .courses-page-hero-content h1 {font-size:clamp(44px,5.2vw,80px) !important;}
-          .courses-entry-panel {position:relative;z-index:2;width:100%;max-width:430px;justify-self:end;}
+          .courses-entry-panel {position:relative;z-index:2;width:100%;max-width:350px;justify-self:end;}
           .courses-entry-title {margin:0 0 18px;font-size:18px !important;line-height:1.4 !important;text-transform:none !important;font-weight:800;color:#fff;letter-spacing:.02em;}
           .courses-entry-list {display:grid;gap:10px;}
-          .courses-entry-list a,.courses-entry-soon {display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;min-height:60px;padding:16px 20px;border:1px solid rgba(255,255,255,.7);border-radius:6px;background:rgba(255,255,255,.94);color:#123f31;font-size:17px;font-weight:600;line-height:1.4;text-decoration:none;text-align:left;box-shadow:none;}
-          .courses-entry-list a>span {font-size:20px;font-weight:400;color:#367353;}
-          .courses-entry-list a:hover {background:#fff;border-color:#123f31;}
+          .courses-entry-list a,.courses-entry-soon {display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;min-height:50px;padding:12px 16px;border:1px solid rgba(255,255,255,.7);border-radius:6px;background:rgba(255,255,255,.94);color:#123f31;font-size:15px;font-weight:600;line-height:1.4;text-decoration:none;text-align:left;box-shadow:none;}
+          .courses-entry-list a>span {font-size:18px;font-weight:400;color:inherit;}
+          .courses-entry-list a:nth-child(1) {background:#009c4b;color:#fff;border-color:#009c4b;}
+          .courses-entry-list a:nth-child(2) {background:#ffe400;color:#123f31;border-color:#ffe400;}
+          .courses-entry-list a:nth-child(3) {background:#fff;color:#123f31;border-color:#fff;}
+          .courses-entry-list a:nth-child(4) {background:#0066b3;color:#fff;border-color:#0066b3;}
+          .courses-entry-list a:hover {filter:brightness(.95);outline:1px solid rgba(255,255,255,.7);outline-offset:2px;}
           .courses-entry-list a:focus-visible,.courses-entry-mobile summary:focus-visible {outline:3px solid #ffe400;outline-offset:5px;}
           .courses-entry-soon {background:rgba(255,255,255,.55);color:#405349;border-color:rgba(255,255,255,.45);flex-wrap:wrap;}
           .courses-entry-soon small {font-size:11px;font-weight:500;}
@@ -171,7 +175,7 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
             .courses-entry-mobile summary::after {content:'＋';font-size:24px;}
             .courses-entry-mobile[open] summary::after {content:'−';}
             .courses-entry-mobile nav {padding:6px;}
-            .courses-entry-list a,.courses-entry-soon {font-size:17px;min-height:60px;}
+            .courses-entry-list a,.courses-entry-soon {font-size:15px;min-height:50px;}
           }
           .courses-live-grid {
             display: grid !important;
