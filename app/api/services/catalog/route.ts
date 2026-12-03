@@ -1,0 +1,2 @@
+import {serviceDb,serviceError} from '@/app/lib/services-server';
+export async function GET(){try{const r=await serviceDb().from('ibraco_services').select('slug,name,description,instructions,price').eq('enabled',true).order('name');if(r.error)throw Error('Los servicios no están disponibles en este momento');return Response.json({services:r.data},{headers:{'Cache-Control':'no-store'}});}catch(e){return serviceError(e,503);}}

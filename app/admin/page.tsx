@@ -252,6 +252,7 @@ export default function AdminDashboardPage() {
               accent="#009c4b"
             />
           )}
+          {(canSeeCourses || canSeeAccounting) && <AdminCard eyebrow="SERVICIOS Y EXÁMENES" title="Servicios de precio único" description="Publica el examen de nivelación y otros servicios. Consulta inscripciones y pagos." href="/admin/servicios" buttonText="Administrar servicios" accent="#12633f"/>}
           {canSeeEvents && (
             <AdminCard
               eyebrow="AGENDA CULTURAL"
@@ -511,6 +512,7 @@ function AdminCard({
     </article>
   );
 }
+
 
 
 

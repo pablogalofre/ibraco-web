@@ -1,0 +1,2 @@
+import {serviceOrigin,privateServiceOrder,refreshServicePayment,publicOrder,serviceError} from '@/app/lib/services-server';
+export async function POST(req:Request){try{serviceOrigin(req);const b=await req.json();let {order:o}=await privateServiceOrder(b.orderNumber,b.token);if(b.refresh===true){await refreshServicePayment(o);o=(await privateServiceOrder(b.orderNumber,b.token)).order;}return Response.json(publicOrder(o),{headers:{'Cache-Control':'no-store'}});}catch(e){return serviceError(e);}}

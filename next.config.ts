@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 // Redirecciones temporales; retirar este bloque cuando IBRACO apruebe el lanzamiento completo.
 const nextConfig: NextConfig = {
   async redirects() {
-    const pendingSections = ["sedes", "cultura", "empresas", "alumni", "nivelacion"];
+    const pendingSections = ["sedes", "cultura", "empresas", "alumni"];
     return [
       { source: "/", destination: "https://www.ibraco.org.co/", permanent: false },
       ...pendingSections.map(section => ({
@@ -17,3 +17,4 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+

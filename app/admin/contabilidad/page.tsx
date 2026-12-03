@@ -264,6 +264,7 @@ export default function ContabilidadPage() {
         >
           Contabilidad
         </h1>
+<a href='/admin/servicios'>Consultar pagos de servicios y exámenes</a>
 
         <p style={{ color: "#666", marginTop: "8px" }}>
           Control de ventas, pagos y matrículas.
@@ -582,4 +583,5 @@ if (status === "failed" || status === "error") {
     </span>
   );
 }
+
 

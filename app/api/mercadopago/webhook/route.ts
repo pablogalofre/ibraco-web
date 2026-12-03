@@ -1,3 +1,4 @@
+import {handleServicePayment} from '@/app/lib/services-server';
 import {handlePackagePayment} from '@/app/lib/package-payments';
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -236,6 +237,8 @@ export async function POST(request: Request) {
       });
     }
 
+    const serviceResult=await handleServicePayment(mpOrder,externalReference);
+    if(serviceResult) return NextResponse.json(serviceResult);
     const packageResult=await handlePackagePayment(mpOrder,externalReference);
     if(packageResult) return NextResponse.json(packageResult);
 
@@ -829,3 +832,4 @@ export async function POST(request: Request) {
     );
   }
 }
+
