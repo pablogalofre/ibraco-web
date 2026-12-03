@@ -103,6 +103,15 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
   if (error) {
     console.error("Error cargando cursos:", error);
   }
+  const entryLinks = (
+    <nav className="courses-entry-list" aria-label="Accesos principales">
+      <a href="#cursos-disponibles">Cursos disponibles <span aria-hidden="true">↓</span></a>
+      <a href="/promociones">Promociones y paquetes <span aria-hidden="true">→</span></a>
+      <a href="/nivelacion">Examen de nivelación <span aria-hidden="true">→</span></a>
+      <a href="/agenda-cultural">Agenda cultural <span aria-hidden="true">→</span></a>
+      <span className="courses-entry-soon" aria-disabled="true"><span>Tienda IBRACO</span><small>Próximamente</small></span>
+    </nav>
+  );
   return (
     <>
         <CourseTracking context={{
@@ -138,14 +147,35 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
             line-height: 1.5;
             text-align: left !important;
           }
-          .courses-entry-actions {display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin:0 0 18px;max-width:850px;}
-          .courses-entry-actions a {display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:16px 24px;border-radius:32px;font-size:18px;font-weight:800;line-height:1.3;text-decoration:none;text-align:center;min-height:58px;}
-          .courses-entry-actions .courses-entry-promo {background:#ffe400;color:#123f31;border:2px solid #ffe400;}
-          .courses-entry-actions .courses-entry-exam {background:#fff;color:#123f31;border:2px solid #fff;}
-          .courses-entry-actions a:hover {box-shadow:0 0 0 3px rgba(255,255,255,.4);}
-          .courses-entry-actions a:focus-visible {outline:3px solid #ffe400;outline-offset:5px;}
-          .courses-page-hero-content .courses-entry-hint {font-size:17px;line-height:1.5;margin:0 0 24px;color:#fff;}
-          @media(max-width:600px){.courses-entry-actions{display:grid;grid-template-columns:minmax(0,1fr);max-width:100%;}.courses-entry-actions a{width:100%;font-size:17px;}}
+          .courses-page-hero {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:clamp(32px,5vw,86px);}
+          .courses-page-hero-content {min-width:0;max-width:760px;}
+          .courses-page-hero-content h1 {font-size:clamp(44px,5.2vw,80px) !important;}
+          .courses-entry-panel {position:relative;z-index:2;width:100%;max-width:430px;justify-self:end;}
+          .courses-entry-title {margin:0 0 18px;font-size:18px !important;line-height:1.4 !important;text-transform:none !important;font-weight:800;color:#fff;letter-spacing:.02em;}
+          .courses-entry-list {display:grid;gap:12px;}
+          .courses-entry-list a,.courses-entry-soon {display:flex;align-items:center;justify-content:space-between;gap:14px;box-sizing:border-box;min-height:66px;padding:18px 22px;border-radius:16px;font-size:18px;font-weight:800;line-height:1.35;text-decoration:none;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.08);}
+          .courses-entry-list a:nth-child(1) {background:#009c4b;color:#fff;}
+          .courses-entry-list a:nth-child(2) {background:#ffe400;color:#123f31;}
+          .courses-entry-list a:nth-child(3) {background:#fff;color:#123f31;}
+          .courses-entry-list a:nth-child(4) {background:#0066b3;color:#fff;}
+          .courses-entry-list a:hover {text-decoration:underline;text-underline-offset:4px;}
+          .courses-entry-list a:focus-visible,.courses-entry-mobile summary:focus-visible {outline:3px solid #ffe400;outline-offset:5px;}
+          .courses-entry-soon {background:#f8f5e9;color:#46564d;border:1px solid #bcc9be;box-shadow:none;flex-wrap:wrap;}
+          .courses-entry-soon small {font-size:12px;font-weight:700;}
+          .courses-entry-mobile {display:none;}
+          #cursos-disponibles {scroll-margin-top:140px;}
+          @media(max-width:900px){
+            .courses-page-hero {grid-template-columns:minmax(0,1fr);gap:28px;}
+            .courses-entry-panel {max-width:100%;justify-self:stretch;}
+            .courses-entry-desktop {display:none;}
+            .courses-entry-mobile {display:block;border-radius:18px;background:#fff;padding:6px;}
+            .courses-entry-mobile summary {display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:16px;color:#123f31;font-size:18px;font-weight:800;}
+            .courses-entry-mobile summary::-webkit-details-marker {display:none;}
+            .courses-entry-mobile summary::after {content:'＋';font-size:24px;}
+            .courses-entry-mobile[open] summary::after {content:'−';}
+            .courses-entry-mobile nav {padding:6px;}
+            .courses-entry-list a,.courses-entry-soon {font-size:17px;min-height:60px;}
+          }
           .courses-live-grid {
             display: grid !important;
             grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -238,11 +268,6 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
               Oferta académica IBRACO
             </div>
             <h1>Encuentra tu curso de portugués</h1>
-            <div className="courses-entry-actions" aria-label="Promociones y examen de nivelación">
-              <a className="courses-entry-promo" href="/promociones">Ver promociones y paquetes</a>
-              <a className="courses-entry-exam" href="/nivelacion">Examen de nivelación</a>
-            </div>
-            <p className="courses-entry-hint">¿Ya sabes portugués? Presenta el examen para conocer tu nivel.</p>
             <p>
               Elige el horario y la modalidad que mejor se adapten a tu ritmo
               de vida. Aprende portugués con IBRACO, donde lengua y cultura no
@@ -266,6 +291,16 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
               <span>✓ Ruta completa hasta B2</span>
             </div>
           </div>
+          <aside className="courses-entry-panel" aria-label="Explora IBRACO">
+            <div className="courses-entry-desktop">
+              <h2 className="courses-entry-title">¿Qué estás buscando?</h2>
+              {entryLinks}
+            </div>
+            <details className="courses-entry-mobile">
+              <summary>¿Qué estás buscando?</summary>
+              {entryLinks}
+            </details>
+          </aside>
         </section>
         {/* CURSOS REALES DESDE SUPABASE */}
         <section
@@ -711,6 +746,3 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
     </>
   );
 }
-
-
-
