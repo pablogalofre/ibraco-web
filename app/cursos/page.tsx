@@ -138,6 +138,14 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
             line-height: 1.5;
             text-align: left !important;
           }
+          .courses-entry-actions {display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin:0 0 18px;max-width:850px;}
+          .courses-entry-actions a {display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:16px 24px;border-radius:32px;font-size:18px;font-weight:800;line-height:1.3;text-decoration:none;text-align:center;min-height:58px;}
+          .courses-entry-actions .courses-entry-promo {background:#ffe400;color:#123f31;border:2px solid #ffe400;}
+          .courses-entry-actions .courses-entry-exam {background:#fff;color:#123f31;border:2px solid #fff;}
+          .courses-entry-actions a:hover {box-shadow:0 0 0 3px rgba(255,255,255,.4);}
+          .courses-entry-actions a:focus-visible {outline:3px solid #ffe400;outline-offset:5px;}
+          .courses-page-hero-content .courses-entry-hint {font-size:17px;line-height:1.5;margin:0 0 24px;color:#fff;}
+          @media(max-width:600px){.courses-entry-actions{display:grid;grid-template-columns:minmax(0,1fr);max-width:100%;}.courses-entry-actions a{width:100%;font-size:17px;}}
           .courses-live-grid {
             display: grid !important;
             grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -229,7 +237,12 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
               <span className="dot" />
               Oferta académica IBRACO
             </div>
-            <h1>Encuentra tu curso de portugués</h1><p><a href="/promociones" style={{display:"inline-block",padding:"13px 22px",background:"#ffe400",color:"#123f31",borderRadius:28,fontWeight:800,textDecoration:"none"}}>Ver promociones y paquetes →</a></p>
+            <h1>Encuentra tu curso de portugués</h1>
+            <div className="courses-entry-actions" aria-label="Promociones y examen de nivelación">
+              <a className="courses-entry-promo" href="/promociones">Ver promociones y paquetes</a>
+              <a className="courses-entry-exam" href="/nivelacion">Examen de nivelación</a>
+            </div>
+            <p className="courses-entry-hint">¿Ya sabes portugués? Presenta el examen para conocer tu nivel.</p>
             <p>
               Elige el horario y la modalidad que mejor se adapten a tu ritmo
               de vida. Aprende portugués con IBRACO, donde lengua y cultura no
@@ -698,5 +711,6 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
     </>
   );
 }
+
 
 
