@@ -105,11 +105,11 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
   }
   const entryLinks = (
     <nav className="courses-entry-list" aria-label="Accesos principales">
-      <a href="#cursos-disponibles">Cursos disponibles <span aria-hidden="true">↓</span></a>
-      <a href="/promociones">Promociones y paquetes <span aria-hidden="true">→</span></a>
-      <a href="/nivelacion">Examen de nivelación <span aria-hidden="true">→</span></a>
-      <a href="/agenda-cultural">Agenda cultural <span aria-hidden="true">→</span></a>
-      <span className="courses-entry-soon" aria-disabled="true"><span>Tienda IBRACO</span><small>Próximamente</small></span>
+      <a href="#cursos-disponibles"><svg className="courses-entry-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8h16M4 16h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg><span>Cursos disponibles</span></a>
+      <a href="/promociones"><svg className="courses-entry-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8h16M4 16h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg><span>Promociones y paquetes</span></a>
+      <a href="/nivelacion"><svg className="courses-entry-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8h16M4 16h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg><span>Examen de nivelación</span></a>
+      <a href="/agenda-cultural"><svg className="courses-entry-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8h16M4 16h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg><span>Agenda cultural</span></a>
+      <span className="courses-entry-soon" aria-disabled="true"><svg className="courses-entry-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8h16M4 16h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg><span>Tienda IBRACO</span><small>Próximamente</small></span>
     </nav>
   );
   return (
@@ -153,16 +153,17 @@ export default async function CursosPage({ searchParams }: { searchParams: Promi
           .courses-entry-panel {position:relative;z-index:2;width:100%;max-width:350px;justify-self:end;}
           .courses-entry-title {margin:0 0 18px;font-size:18px !important;line-height:1.4 !important;text-transform:none !important;font-weight:800;color:#fff;letter-spacing:.02em;}
           .courses-entry-list {display:grid;gap:10px;}
-          .courses-entry-list a,.courses-entry-soon {display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;min-height:50px;padding:12px 16px;border:1px solid rgba(255,255,255,.7);border-radius:6px;background:rgba(255,255,255,.94);color:#123f31;font-size:15px;font-weight:600;line-height:1.4;text-decoration:none;text-align:left;box-shadow:none;}
-          .courses-entry-list a>span {font-size:18px;font-weight:400;color:inherit;}
+          .courses-entry-list a,.courses-entry-soon {display:flex;align-items:center;justify-content:flex-start;gap:12px;box-sizing:border-box;min-height:50px;padding:12px 21px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(255,255,255,.94);color:#123f31;font-size:15px;font-weight:600;line-height:1.4;text-decoration:none;text-align:left;box-shadow:none;}
+          .courses-entry-icon {flex:0 0 18px;color:inherit;}
+          .courses-entry-list a>span {font:inherit;color:inherit;min-width:0;}
           .courses-entry-list a:nth-child(1) {background:#009c4b;color:#fff;border-color:#009c4b;}
           .courses-entry-list a:nth-child(2) {background:#ffe400;color:#123f31;border-color:#ffe400;}
           .courses-entry-list a:nth-child(3) {background:#fff;color:#123f31;border-color:#fff;}
-          .courses-entry-list a:nth-child(4) {background:#0066b3;color:#fff;border-color:#0066b3;}
+          .courses-entry-list a:nth-child(4) {background:#125c40;color:#fff;border-color:#125c40;}
           .courses-entry-list a:hover {filter:brightness(.95);outline:1px solid rgba(255,255,255,.7);outline-offset:2px;}
           .courses-entry-list a:focus-visible,.courses-entry-mobile summary:focus-visible {outline:3px solid #ffe400;outline-offset:5px;}
-          .courses-entry-soon {background:rgba(255,255,255,.55);color:#405349;border-color:rgba(255,255,255,.45);flex-wrap:wrap;}
-          .courses-entry-soon small {font-size:11px;font-weight:500;}
+          .courses-entry-soon {background:rgba(255,255,255,.55);color:#405349;border-color:rgba(255,255,255,.45);flex-wrap:nowrap;}
+          .courses-entry-soon small {font-size:10px;font-weight:500;margin-left:auto;}
           .courses-entry-mobile {display:none;}
           #cursos-disponibles {scroll-margin-top:140px;}
           @media(max-width:900px){
