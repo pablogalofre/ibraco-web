@@ -1,15 +1,15 @@
 import type { NextConfig } from "next";
 
-// Publicación parcial: mantener el contenido pendiente para revisión en Administración.
-// Redirecciones temporales; retirar este bloque cuando IBRACO apruebe el lanzamiento completo.
+// Protección temporal: el sitio anterior no debe recibir visitas desde este portal.
+// Las secciones pendientes permanecen sin publicar y llevan al catálogo disponible.
 const nextConfig: NextConfig = {
   async redirects() {
     const pendingSections = ["sedes", "cultura", "empresas", "alumni"];
     return [
-      { source: "/", destination: "https://www.ibraco.org.co/", permanent: false },
+      { source: "/", destination: "/cursos", permanent: false },
       ...pendingSections.map(section => ({
         source: `/${section}/:path*`,
-        destination: "https://www.ibraco.org.co/",
+        destination: "/cursos",
         permanent: false,
       })),
     ];
@@ -17,4 +17,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-
