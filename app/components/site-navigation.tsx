@@ -26,9 +26,10 @@ const categories: { title: string; href: string; description: string; icon: Icon
  {title:"Promociones y paquetes",href:"/promociones",description:"Beneficios y paquetes de varios niveles",icon:"courses",links:[]},
  {title:"Examen de nivelación",href:"/nivelacion",description:"Inscripción y pago del examen de portugués",icon:"courses",links:[]},
  {title:"Blog",href:"/blog",description:"Portugués, cultura brasileña y comunidad",icon:"community",links:[]},
+ {title:"Alumni",href:"/alumni",description:"Nuestra comunidad de exalumnos",icon:"culture",links:[]},
  {title:"Agenda Cultural",href:"/agenda-cultural",description:"Próximos encuentros y actividades",icon:"culture",links:[]},
 ];
-const publicRoots = ["/nivelacion", "/servicios","/promociones", "/cursos", "/blog", "/agenda-cultural", "/eventos"];
+const publicRoots = ["/alumni", "/nivelacion", "/servicios","/promociones", "/cursos", "/blog", "/agenda-cultural", "/eventos"];
 
 export default function SiteNavigation() {
   const pathname = usePathname();

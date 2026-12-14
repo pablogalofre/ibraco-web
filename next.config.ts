@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 // Las secciones pendientes permanecen sin publicar y llevan al catálogo disponible.
 const nextConfig: NextConfig = {
   async redirects() {
-    const pendingSections = ["sedes", "cultura", "empresas", "alumni"];
+    const pendingSections = ["sedes", "cultura", "empresas"];
     return [
       { source: "/", destination: "/cursos", permanent: false },
       ...pendingSections.map(section => ({
