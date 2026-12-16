@@ -4,9 +4,15 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { displayCampusText } from "../../lib/campus-label";
 import { supabase } from "../../../lib/supabase";
+import {validateQ10Course} from "../../components/q10-course-fields";
 
 type Course = {
   id: number;
+  year?: number | null;
+  price?: number | null;
+  q10_program_code?: string | null;
+  q10_period_id?: number | null;
+  q10_site_journey_id?: number | null;
   name: string;
   cycle: string | null;
   status: string | null;
@@ -100,6 +106,9 @@ const { data, error } = await supabase
     const newStatus =
       course.status === "published" ? "draft" : "published";
 
+    if(newStatus==="published" && Number(course.year)>=2027){
+      try{await validateQ10Course({...course,status:newStatus});}catch(e){alert(e instanceof Error?e.message:"Revisa precio y vinculación Q10.");return;}
+    }
     const { error } = await supabase
       .from("courses")
       .update({ status: newStatus })
@@ -268,6 +277,7 @@ const { data, error } = await supabase
               flexWrap: "wrap",
             }}
           >
+            <a href="/admin/cursos/q10" style={{background:"#12633f",color:"#fff",textDecoration:"none",padding:"15px 25px",borderRadius:"30px",fontWeight:700}}>Ciclos Q10</a>
             <a
               href="/cursos"
               style={{

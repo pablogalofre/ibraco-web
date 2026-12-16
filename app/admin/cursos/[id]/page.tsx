@@ -3,6 +3,7 @@
 import { ChangeEvent, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { supabase } from "../../../../lib/supabase";
+import Q10CourseFields,{validateQ10Course} from "../../../components/q10-course-fields";
 
 type Course = {
   id: number;
@@ -23,6 +24,9 @@ type Course = {
   capacity: number | null;
   status: string | null;
   image_url: string | null;
+  q10_program_code?: string | null;
+  q10_period_id?: number | null;
+  q10_site_journey_id?: number | null;
 };
 
 export default function EditCoursePage() {
@@ -230,6 +234,7 @@ export default function EditCoursePage() {
   try {
     setSaving(true);
     setMessage("");
+    if(Number(course.year)>=2027)await validateQ10Course(course);
 
     const inferredShift = (() => {
       if (!course.start_time) return "";
@@ -275,6 +280,9 @@ export default function EditCoursePage() {
         capacity: course.capacity,
         status: course.status,
         image_url: course.image_url,
+        q10_program_code: course.q10_program_code || null,
+        q10_period_id: course.q10_period_id || null,
+        q10_site_journey_id: course.q10_site_journey_id || null,
 
         updated_at:
           new Date().toISOString(),
@@ -316,7 +324,7 @@ export default function EditCoursePage() {
     );
 
     setMessage(
-      "No fue posible guardar los cambios."
+      error instanceof Error ? error.message : "No fue posible guardar los cambios."
     );
   } finally {
     setSaving(false);
@@ -627,7 +635,7 @@ export default function EditCoursePage() {
               <input
                 type="number"
                 style={inputStyle}
-                value={course.year ?? 2026}
+                value={course.year ?? Math.max(2027,new Date().getFullYear())}
                 onChange={(e) =>
                   updateField(
                     "year",
@@ -910,6 +918,7 @@ export default function EditCoursePage() {
          
           </div>
 
+          <Q10CourseFields course={course} onChange={fields=>setCourse(current=>current?{...current,...fields}:current)}/>
           {message && (
             <div
               style={{

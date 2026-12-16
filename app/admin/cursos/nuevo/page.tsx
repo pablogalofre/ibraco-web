@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../../../lib/supabase";
+import {validateQ10Course} from "../../../components/q10-course-fields";
 
 type NewCourse = {
   name: string;
@@ -33,6 +34,7 @@ type NewCourse = {
 type Q10Option = {
   value: string;
   label: string;
+  year?: number | null;
 };
 
 type Q10Catalogs = {
@@ -44,7 +46,7 @@ type Q10Catalogs = {
 const initialCourse: NewCourse = {
   name: "",
   cycle: "",
-  year: 2026,
+  year: Math.max(2027,new Date().getFullYear()),
   campus: "",
   days: "",
   start_date: "",
@@ -393,6 +395,7 @@ export default function NewCoursePage() {
     try {
       setSaving(true);
       setMessage("");
+      if(course.year>=2027)await validateQ10Course({...course,days:[course.days]});
 
       const { data, error } = await supabase
         .from("courses")
@@ -845,7 +848,7 @@ export default function NewCoursePage() {
                       : "Sin configurar"}
                   </option>
 
-                  {q10Catalogs.periods.map((option) => (
+                  {q10Catalogs.periods.filter(option=>option.year===course.year||option.value===String(course.q10_period_id)).map((option) => (
                     <option
                       key={option.value}
                       value={option.value}

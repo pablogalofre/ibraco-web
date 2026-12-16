@@ -1,0 +1,16 @@
+"use client";
+import {useEffect,useState} from 'react';
+import {supabase} from '../../lib/supabase';
+import {q10MappingErrors,type Q10Course,type Q10Catalog} from '../lib/q10-course-rules';
+export async function validateQ10Course(course:Q10Course){
+ const {data:{session}}=await supabase.auth.getSession();if(!session)throw Error('Inicia sesión en Administración.');
+ const r=await fetch('/api/q10/admin/cursos',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({action:'validate',course})});const d=await r.json();if(!r.ok)throw Error(d.error||'No fue posible verificar Q10.');if(!d.ok)throw Error(d.errors.join(' '));
+}
+export default function Q10CourseFields({course,onChange}:{course:Q10Course;onChange:(fields:Pick<Q10Course,'q10_program_code'|'q10_period_id'|'q10_site_journey_id'>)=>void}){
+ const [cat,setCat]=useState<Q10Catalog|null>(null),[error,setError]=useState(''),[reload,setReload]=useState(0);
+ useEffect(()=>{let active=true;setError('');fetch('/api/q10/catalogos',{cache:'no-store'}).then(async r=>{const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'No se pudo cargar Q10.');if(active)setCat(d);}).catch(e=>{if(active)setError(e.message);});return()=>{active=false};},[reload]);
+ const field={display:'block',width:'100%',padding:'12px',border:'1px solid #b4c5ba',borderRadius:12,font:'inherit',marginTop:8,background:'#fff',color:'#123f34'};
+ const choices=cat?.periods.filter(p=>p.year===Number(course.year)||p.value===String(course.q10_period_id))||[];
+ const warnings=cat?q10MappingErrors(course,cat,false):[];
+ return <section style={{background:'#f1f6ef',padding:24,borderRadius:20,margin:'24px 0',color:'#123f34'}}><h2 style={{fontSize:24,marginTop:0}}>Vinculación con Q10</h2><p>Al confirmarse el pago se intenta crear una preinscripción con estos códigos. Selecciona el período exacto y la sede-jornada correspondiente.</p>{error?<p role="alert">{error} <button type="button" onClick={()=>setReload(reload+1)}>Reintentar</button></p>:!cat?<p role="status">Consultando Q10…</p>:<><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(230px,1fr))',gap:20}}><label>Programa Q10<select style={field} value={course.q10_program_code||''} onChange={e=>onChange({q10_program_code:e.target.value||null})}><option value="">Sin configurar</option>{cat.programs.map(p=><option key={p.value} value={p.value}>{p.label}</option>)}</select></label><label>Período Q10 del año {course.year}<select style={field} value={course.q10_period_id||''} onChange={e=>onChange({q10_period_id:e.target.value?Number(e.target.value):null})}><option value="">Sin configurar</option>{choices.map(p=><option key={p.value} value={p.value}>{p.label}</option>)}</select></label><label>Sede-jornada Q10<select style={field} value={course.q10_site_journey_id||''} onChange={e=>onChange({q10_site_journey_id:e.target.value?Number(e.target.value):null})}><option value="">Sin configurar</option>{cat.sitesJourneys.map(p=><option key={p.value} value={p.value}>{p.label}</option>)}</select></label></div>{warnings.length>0&&<p role="status">{warnings.join(' ')}</p>}<p>Los campos se guardan al pulsar <strong>Guardar cambios</strong>. Dos períodos con el mismo nombre conservan sus códigos diferentes; confirma el correcto en Q10.</p></>}</section>;
+}
