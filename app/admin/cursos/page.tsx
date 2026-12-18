@@ -55,6 +55,9 @@ export default function AdminPage() {
 
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedYear, setSelectedYear] = useState("2027");
+  const years = Array.from(new Set([2027, ...courses.map(c => Number(c.year || c.start_date?.slice(0,4))).filter(Number.isFinite)])).sort((a,b)=>b-a);
+  const visibleCourses = courses.filter(c => selectedYear === "all" || Number(c.year || c.start_date?.slice(0,4)) === Number(selectedYear));
 
   useEffect(() => {
     async function loadAdmin() {
@@ -277,7 +280,8 @@ const { data, error } = await supabase
               flexWrap: "wrap",
             }}
           >
-            <a href="/admin/cursos/q10" style={{background:"#12633f",color:"#fff",textDecoration:"none",padding:"15px 25px",borderRadius:"30px",fontWeight:700}}>Ciclos Q10</a>
+            <a href="/admin/cursos/nuevo" style={{background:"#009c4b",color:"#fff",textDecoration:"none",padding:"15px 25px",borderRadius:"30px",fontWeight:700}}>+ Crear curso</a>
+            <a href="/admin/cursos/q10" style={{background:"#fff",color:"#12633f",border:"1px solid #12633f",textDecoration:"none",padding:"15px 25px",borderRadius:"30px",fontWeight:700}}>Reutilizar cursos del año anterior</a>
             <a
               href="/cursos"
               style={{
@@ -310,6 +314,7 @@ const { data, error } = await supabase
           </div>
         </div>
 
+        <div style={{marginBottom:24}}><label htmlFor="course-year" style={{fontWeight:700}}>Año de los cursos </label><select id="course-year" value={selectedYear} onChange={e=>setSelectedYear(e.target.value)} style={{padding:12,borderRadius:12,border:"1px solid #ccc",font:"inherit",background:"#fff"}}>{years.map(y=><option key={y} value={y}>{y}</option>)}<option value="all">Todos los años</option></select><p>Crea el curso, completa su precio y horario, y publícalo cuando esté listo.</p></div>
         {/* RESUMEN */}
 
         <div
@@ -323,13 +328,13 @@ const { data, error } = await supabase
         >
           <SummaryCard
             label="CURSOS CARGADOS"
-            value={courses.length}
+            value={visibleCourses.length}
           />
 
           <SummaryCard
             label="PUBLICADOS"
             value={
-              courses.filter(
+              visibleCourses.filter(
                 (course) => course.status === "published"
               ).length
             }
@@ -338,7 +343,7 @@ const { data, error } = await supabase
           <SummaryCard
             label="BORRADORES"
             value={
-              courses.filter(
+              visibleCourses.filter(
                 (course) => course.status === "draft"
               ).length
             }
@@ -354,7 +359,8 @@ const { data, error } = await supabase
             gap: "22px",
           }}
         >
-          {courses.map((course) => {
+          {!visibleCourses.length && <section style={{background:"#fff",padding:32,borderRadius:22}}><h2>No hay cursos {selectedYear === "all" ? "cargados" : `de ${selectedYear}`} todavía</h2><p>Puedes crear uno nuevo o reutilizar la información de un curso anterior. Los cursos anteriores se conservan.</p><p><a href="/admin/cursos/nuevo" style={{color:"#087a3e",fontWeight:700}}>Crear mi primer curso</a></p><a href="/admin/cursos/q10">Reutilizar cursos del año anterior</a></section>}
+          {visibleCourses.map((course) => {
             const courseTitle = buildCourseTitle(course);
 
             return (
@@ -410,7 +416,7 @@ const { data, error } = await supabase
                           textTransform: "uppercase",
                         }}
                       >
-                        {course.cycle}
+                        {course.year || course.start_date?.slice(0,4)} · {course.cycle}
                       </span>
 
                       <span

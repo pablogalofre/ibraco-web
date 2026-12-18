@@ -35,6 +35,9 @@ type Q10Option = {
   value: string;
   label: string;
   year?: number | null;
+  cycle?: number | null;
+  start_date?: string;
+  end_date?: string;
 };
 
 type Q10Catalogs = {
@@ -175,7 +178,16 @@ export default function NewCoursePage() {
     setCourse((current) => ({
       ...current,
       [field]: value,
+      ...(field === "year" ? {q10_period_id: null} : {}),
     }));
+  }
+
+  function selectPeriod(value: string) {
+    const period = q10Catalogs.periods.find(p => p.value === value);
+    setCourse(current => ({...current, q10_period_id: value ? Number(value) : null,
+      ...(period ? {cycle: period.cycle != null ? `Ciclo ${period.cycle}` : current.cycle,
+        start_date: period.start_date || current.start_date,
+        end_date: period.end_date || current.end_date} : {})}));
   }
 
   function showError(text: string) {
@@ -489,7 +501,7 @@ export default function NewCoursePage() {
       <main className="new-course-page">
         <div className="new-course-shell">
           <a
-            href="/admin"
+            href="/admin/cursos"
             className="back-link"
           >
             ← Volver al administrador
@@ -793,7 +805,7 @@ export default function NewCoursePage() {
 
               <Field
                 label="Programa Q10"
-                helper="Opcional. Selecciona el programa por nombre. El código interno se guarda automáticamente."
+                helper="Necesario para publicar. Selecciona el programa por nombre."
               >
                 <select
                   value={course.q10_program_code}
@@ -824,7 +836,7 @@ export default function NewCoursePage() {
 
               <Field
                 label="Período Q10"
-                helper="Opcional. Selecciona el período por nombre. El consecutivo correcto se guarda automáticamente."
+                helper="Selecciona el ciclo del año indicado. Sus fechas se completan automáticamente. Si hay nombres repetidos, confirma el código con coordinación académica."
               >
                 <select
                   value={
@@ -833,12 +845,7 @@ export default function NewCoursePage() {
                       : String(course.q10_period_id)
                   }
                   onChange={(e) =>
-                    updateField(
-                      "q10_period_id",
-                      e.target.value === ""
-                        ? null
-                        : Number(e.target.value)
-                    )
+                    selectPeriod(e.target.value)
                   }
                   disabled={loadingQ10 || !!q10Error}
                 >
@@ -861,7 +868,7 @@ export default function NewCoursePage() {
 
               <Field
                 label="Sede-Jornada Q10"
-                helper="Opcional. Selecciona la sede-jornada por nombre. El consecutivo se guarda automáticamente."
+                helper="Necesaria para publicar. Selecciona la sede-jornada autorizada en Q10."
               >
                 <select
                   value={
@@ -949,7 +956,7 @@ export default function NewCoursePage() {
 
             <div className="form-actions">
               <a
-                href="/admin"
+                href="/admin/cursos"
                 className="cancel-button"
               >
                 Cancelar

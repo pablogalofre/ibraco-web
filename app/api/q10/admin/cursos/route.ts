@@ -10,7 +10,7 @@ function templates(rows:Q10Course[]){const seen=new Set<string>();return rows.fi
 export async function GET(req:Request){let ctx;try{ctx=await context(req);}catch(e){return error((e as Error).message,403);}try{
  const year=Number(new URL(req.url).searchParams.get('year')||2027);if(!Number.isInteger(year)||year<2027||year>2035)return error('Año inválido.');
  const [catalog,current,previous]=await Promise.all([q10CourseCatalog(),courses(ctx.db,year),courses(ctx.db,year-1)]);
- return response({year,catalog,courses:current,templates:templates(previous.filter(c=>c.status==='published'))});
+ return response({year,catalog,courses:current,templates:templates(previous.filter(c=>(c.status==='published'||c.status==='draft')))});
  }catch(e){return error((e as Error).message,503);}}
 export async function POST(req:Request){
  if(req.headers.get('origin')!==new URL(req.url).origin||!req.headers.get('content-type')?.startsWith('application/json'))return error('Solicitud no permitida.',403);
@@ -26,7 +26,7 @@ export async function POST(req:Request){
  const year=Number(b.year);if(!Number.isInteger(year)||year<2027||year>2035)return error('Año inválido.');
  if(!Array.isArray(b.source_ids)||!Array.isArray(b.period_ids)||!b.source_ids.length||!b.period_ids.length||b.source_ids.length>100||b.period_ids.length>30)return error('Selecciona cursos base y períodos Q10.');
  const sourceIds=[...new Set(b.source_ids.map(Number))];const periodIds=[...new Set(b.period_ids.map(String))];
- const previous=await courses(ctx.db,year-1);const chosen=sourceIds.map(id=>previous.find(c=>c.id===id&&c.status==='published'));if(chosen.some(c=>!c))return error('Algún curso base ya no está publicado o no corresponde al año anterior.');
+ const previous=await courses(ctx.db,year-1);const chosen=sourceIds.map(id=>previous.find(c=>c.id===id&&(c.status==='published'||c.status==='draft')));if(chosen.some(c=>!c))return error('Algún curso base ya no está disponible o no corresponde al año anterior.');
  const selected=periodIds.map(id=>catalog.periods.find(p=>p.value===id&&p.year===year));if(selected.some(p=>!p))return error('Algún período Q10 no corresponde al año elegido.');
  const groups=new Set<string>();for(const p of selected){const k=q10PeriodGroup(p!);if(groups.has(k))return error('Selecciona un solo código Q10 para cada ciclo. Hay períodos con el mismo nombre.');groups.add(k);}
  const drafts=[];const seen=new Set<string>();for(const c of chosen){const key=q10TemplateKey(c!);if(seen.has(key))continue;seen.add(key);for(const p of selected)if(q10Family(c!.name)===p!.family)drafts.push(q10Draft(c!,p!,catalog));}
